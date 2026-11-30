@@ -9,6 +9,7 @@ import { SupabaseIndexStore } from "./index-db/supabase-index.js";
 import { RegistryValidator } from "./validation/ajv-validator.js";
 import { RegistryService, RegistryError } from "./registry/registry-service.js";
 import { createRegistryMcpServer } from "./mcp/mcp-server.js";
+import { DemoGuidAuthority, DemoS3Archive, DemoIndexStore } from "./demo/in-memory-adapters.js";
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   const json = JSON.stringify(body);
@@ -36,24 +37,34 @@ const MIME_TYPES: Record<string, string> = {
   ".json": "application/json; charset=utf-8"
 };
 
-export function startServer(): void {
-  const config = loadConfig();
-  const guidIssuer = new DynamoGuidAuthority({
-    region: config.awsRegion,
-    tableName: config.dynamoCounterTable,
-    counterKey: config.dynamoCounterKey
-  });
-  const archive = new S3ArchiveStore({
-    region: config.awsRegion,
-    bucket: config.s3ArchiveBucket,
-    lockMode: config.s3ObjectLockMode,
-    lockDays: config.s3ObjectLockDays
-  });
-  const index = new SupabaseIndexStore({
-    url: config.supabaseUrl,
-    anonKey: config.supabaseAnonKey,
-    serviceRoleKey: config.supabaseServiceRoleKey
-  });
+export function startServer(): RegistryService {
+  const isDemo = process.env.DEMO_MODE === "true";
+  const port = Number.parseInt(process.env.PORT ?? "3000", 10);
+  const host = process.env.HOST ?? "127.0.0.1";
+
+  const config = isDemo ? null : loadConfig();
+  const guidIssuer = isDemo
+    ? new DemoGuidAuthority()
+    : new DynamoGuidAuthority({
+        region: config!.awsRegion,
+        tableName: config!.dynamoCounterTable,
+        counterKey: config!.dynamoCounterKey
+      });
+  const archive = isDemo
+    ? new DemoS3Archive()
+    : new S3ArchiveStore({
+        region: config!.awsRegion,
+        bucket: config!.s3ArchiveBucket,
+        lockMode: config!.s3ObjectLockMode,
+        lockDays: config!.s3ObjectLockDays
+      });
+  const index = isDemo
+    ? new DemoIndexStore()
+    : new SupabaseIndexStore({
+        url: config!.supabaseUrl,
+        anonKey: config!.supabaseAnonKey,
+        serviceRoleKey: config!.supabaseServiceRoleKey
+      });
   const validator = new RegistryValidator();
   const registry = new RegistryService(guidIssuer, archive, index, validator);
 
@@ -63,13 +74,13 @@ export function startServer(): void {
       throw new RegistryError("Missing or invalid Authorization Bearer token", 401);
     }
     const token = auth.slice(7).trim();
-    if (config.authMode === "dev-token") {
-      const mapped = config.devTokenMap.get(token);
+    if (!isDemo && config!.authMode === "dev-token") {
+      const mapped = config!.devTokenMap.get(token);
       if (!mapped) throw new RegistryError("Unauthorized token", 401);
       return mapped;
     }
     const owner = await index.resolveOwnerFromAuthToken(token);
-    if (!owner) throw new RegistryError("Unauthorized Supabase token", 401);
+    if (!owner) throw new RegistryError("Unauthorized token", 401);
     return owner;
   }
 
@@ -81,7 +92,16 @@ export function startServer(): void {
       if (url.pathname === "/health" && method === "GET") {
         await archive.healthCheck();
         const hwm = await guidIssuer.getHighWaterMark();
-        sendJson(res, 200, { status: "ok", guid_high_water_mark: hwm });
+        sendJson(res, 200, { status: "ok", demo_mode: isDemo, guid_high_water_mark: hwm });
+        return;
+      }
+
+      if (url.pathname === "/api/demo-info" && method === "GET") {
+        if (!isDemo) {
+          sendJson(res, 404, { error: "Not found" });
+          return;
+        }
+        sendJson(res, 200, { demo: true, token: "demo-token-1" });
         return;
       }
 
@@ -182,9 +202,12 @@ export function startServer(): void {
     }
   });
 
-  server.listen(config.port, config.host, () => {
-    console.log(`SAFI Registry listening on http://${config.host}:${config.port}`);
+  const listenPort = config?.port ?? port;
+  const listenHost = config?.host ?? host;
+  server.listen(listenPort, listenHost, () => {
+    console.log(`SAFI Registry listening on http://${listenHost}:${listenPort}${isDemo ? " [DEMO MODE]" : ""}`);
   });
+  return registry;
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("server.js")) {

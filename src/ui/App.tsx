@@ -97,6 +97,17 @@ export function App() {
   }
 
   useEffect(() => {
+    fetch("/api/demo-info")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((info) => {
+        if (info?.demo && info?.token && !token) {
+          setToken(info.token);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     refresh();
   }, [tab, token]);
 

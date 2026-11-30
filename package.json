@@ -11,6 +11,7 @@
     "build": "tsc -p tsconfig.json && vite build",
     "typecheck": "tsc --noEmit",
     "start": "node dist/server.js",
+    "demo": "node dist/demo/run-demo.js",
     "test": "vitest run test/unit",
     "test:live": "vitest run test/live",
     "deploy": "node deploy/scripts/deploy.mjs",
