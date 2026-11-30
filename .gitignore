@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.npm-cache/
+.tmp/
+.pnpm-store/
+coverage/
+test-results/
+playwright-report/
+*.log

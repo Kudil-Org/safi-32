@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.local/schemas/instance-envelope.schema.json",
+  "title": "SAFI Instance Registration Envelope",
+  "type": "object",
+  "required": [
+    "guid",
+    "template_guid",
+    "owner_guid",
+    "configuration",
+    "projection",
+    "content_hash",
+    "location",
+    "created_at_utc",
+    "idempotency_key"
+  ],
+  "properties": {
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "template_guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "owner_guid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "projection": {
+      "$ref": "https://safi.local/schemas/projection.schema.json"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "additionalProperties": false
+}

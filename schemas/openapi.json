@@ -1,0 +1,42 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SAFI Root Template Registry API",
+    "version": "1.0.0",
+    "description": "Authenticated Registry for immutable Root Template, Template, Instance, and History registrations."
+  },
+  "paths": {
+    "/health": {
+      "get": { "summary": "Service health check", "responses": { "200": { "description": "Healthy" } } }
+    },
+    "/api/bootstrap": {
+      "post": { "summary": "Bootstrap immutable Root Template (once)", "responses": { "200": { "description": "Bootstrapped" } } }
+    },
+    "/api/templates": {
+      "get": { "summary": "List authorized Templates", "responses": { "200": { "description": "Template list" } } },
+      "post": { "summary": "Register immutable Template", "responses": { "201": { "description": "Created" } } }
+    },
+    "/api/templates/{guid}": {
+      "get": { "summary": "Get Template by GUID", "responses": { "200": { "description": "Template record" } } }
+    },
+    "/api/instances": {
+      "get": { "summary": "List authorized Instances", "responses": { "200": { "description": "Instance list" } } },
+      "post": { "summary": "Register immutable Instance", "responses": { "201": { "description": "Created" } } }
+    },
+    "/api/instances/{guid}": {
+      "get": { "summary": "Get Instance by GUID", "responses": { "200": { "description": "Instance record" } } }
+    },
+    "/api/history/{targetGuid}": {
+      "get": { "summary": "Get History for target GUID", "responses": { "200": { "description": "History events" } } }
+    },
+    "/api/audit": {
+      "post": { "summary": "Audit index against S3 archive", "responses": { "200": { "description": "Audit report" } } }
+    },
+    "/api/rebuild": {
+      "post": { "summary": "Rebuild operational index from S3 archive", "responses": { "200": { "description": "Rebuild summary" } } }
+    },
+    "/mcp": {
+      "post": { "summary": "MCP Streamable HTTP endpoint", "responses": { "200": { "description": "MCP response" } } }
+    }
+  }
+}

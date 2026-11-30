@@ -1,0 +1,14 @@
+{
+  "sow": "032",
+  "version": "1.0.0",
+  "tests": [
+    { "id": "A01", "requirement": "R01", "status": "PENDING_LIVE_RUN", "description": "UUIDv8 bit fields, 1000 concurrent IDs, backward clock, overflow refusal" },
+    { "id": "A02", "requirement": "R02", "status": "PENDING_LIVE_RUN", "description": "Bootstrap once, validate & register immutable Templates/Instances, RLS/auth" },
+    { "id": "A03", "requirement": "R03", "status": "PENDING_LIVE_RUN", "description": "Archive-first S3 Object Lock, partial failure recovery, idempotency conflict" },
+    { "id": "A04", "requirement": "R04", "status": "PENDING_LIVE_RUN", "description": "Rebuild fresh index solely from verified S3 archive; audit tampered/missing" },
+    { "id": "A05", "requirement": "R05", "status": "PENDING_LIVE_RUN", "description": "Explorer + assistant-ui MCP registration/discovery with S3 version receipts" },
+    { "id": "A90", "requirement": "R90", "status": "PENDING_LIVE_RUN", "description": "Live deployed Product and reproducible Git SHA" },
+    { "id": "A91", "requirement": "R91", "status": "PENDING_LIVE_RUN", "description": "Contemporaneous AI_LOG.md and 3+ live adversarial tests" },
+    { "id": "A92", "requirement": "R92", "status": "PENDING_LIVE_RUN", "description": "Independent SAFI hands-on drill and signed verdict" }
+  ]
+}

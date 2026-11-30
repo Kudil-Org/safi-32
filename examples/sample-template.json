@@ -1,0 +1,21 @@
+{
+  "name": "service-endpoint-template",
+  "source_uri": "https://safi.local/templates/service-endpoint-v1",
+  "idempotency_key": "sample-template-service-endpoint-v1",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Service Endpoint Configuration Schema",
+    "type": "object",
+    "required": ["service_name", "port", "tls_enabled"],
+    "properties": {
+      "service_name": { "type": "string", "minLength": 1, "maxLength": 64 },
+      "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+      "tls_enabled": { "type": "boolean" }
+    },
+    "additionalProperties": false
+  },
+  "template_json": {
+    "kind": "service-endpoint",
+    "owner_team": "platform"
+  }
+}

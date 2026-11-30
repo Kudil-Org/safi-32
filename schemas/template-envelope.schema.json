@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.local/schemas/template-envelope.schema.json",
+  "title": "SAFI Template Release Envelope",
+  "type": "object",
+  "required": [
+    "guid",
+    "owner_guid",
+    "parent_template_guid",
+    "name",
+    "schema",
+    "template_json",
+    "source_uri",
+    "content_hash",
+    "created_at_utc",
+    "idempotency_key"
+  ],
+  "properties": {
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "owner_guid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "parent_template_guid": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "schema": {
+      "type": "object"
+    },
+    "template_json": {
+      "type": "object"
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "is_root": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

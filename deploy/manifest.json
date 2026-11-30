@@ -1,0 +1,16 @@
+{
+  "sow": "032",
+  "version": "1.0.0",
+  "runtime": "node22",
+  "entry": "dist/server.js",
+  "ui": "dist/ui",
+  "schemas": [
+    "schemas/root-meta.schema.json",
+    "schemas/template-envelope.schema.json",
+    "schemas/instance-envelope.schema.json",
+    "schemas/projection.schema.json",
+    "schemas/history-event.schema.json",
+    "schemas/mcp-tools.schema.json",
+    "schemas/openapi.json"
+  ]
+}

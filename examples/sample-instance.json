@@ -1,0 +1,14 @@
+{
+  "configuration": {
+    "service_name": "catalog-api",
+    "port": 8443,
+    "tls_enabled": true
+  },
+  "projection": {
+    "label": "catalog-api-prod",
+    "environment": "prod",
+    "tags": ["safi", "registry-example"]
+  },
+  "location": "https://catalog.safi.internal:8443",
+  "idempotency_key": "sample-instance-catalog-api-v1"
+}

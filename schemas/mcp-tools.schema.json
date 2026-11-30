@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.local/schemas/mcp-tools.schema.json",
+  "title": "SAFI Registry MCP Tool Schemas",
+  "tools": {
+    "register_template": {
+      "description": "Register an immutable Template release under a parent Template GUID.",
+      "input": {
+        "type": "object",
+        "required": ["parent_template_guid", "name", "schema", "template_json", "source_uri", "idempotency_key"],
+        "properties": {
+          "parent_template_guid": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "schema": { "type": "object" },
+          "template_json": { "type": "object" },
+          "source_uri": { "type": "string", "format": "uri" },
+          "idempotency_key": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "register_instance": {
+      "description": "Register an immutable Instance validated against an exact Template GUID.",
+      "input": {
+        "type": "object",
+        "required": ["template_guid", "configuration", "projection", "location", "idempotency_key"],
+        "properties": {
+          "template_guid": { "type": "string" },
+          "configuration": { "type": "object" },
+          "projection": { "type": "object" },
+          "location": { "type": "string", "minLength": 1 },
+          "idempotency_key": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "get_template": {
+      "description": "Fetch an authorized Template registration by GUID.",
+      "input": {
+        "type": "object",
+        "required": ["guid"],
+        "properties": { "guid": { "type": "string" } },
+        "additionalProperties": false
+      }
+    },
+    "get_instance": {
+      "description": "Fetch an authorized Instance registration by GUID.",
+      "input": {
+        "type": "object",
+        "required": ["guid"],
+        "properties": { "guid": { "type": "string" } },
+        "additionalProperties": false
+      }
+    },
+    "list_templates": {
+      "description": "List authorized Templates with optional search filter.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "search": { "type": "string" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "list_instances": {
+      "description": "List authorized Instances with optional template_guid or search filter.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "template_guid": { "type": "string" },
+          "search": { "type": "string" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "get_history": {
+      "description": "Fetch authorized History events for a target GUID.",
+      "input": {
+        "type": "object",
+        "required": ["target_guid"],
+        "properties": { "target_guid": { "type": "string" } },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.local/schemas/projection.schema.json",
+  "title": "SAFI Registration Projection Schema",
+  "description": "Approved non-secret configuration projection schema for Instance registrations.",
+  "type": "object",
+  "required": ["label", "environment"],
+  "properties": {
+    "label": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "environment": { "type": "string", "enum": ["dev", "staging", "prod", "sandbox"] },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 64 },
+      "maxItems": 32
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    }
+  },
+  "additionalProperties": false
+}

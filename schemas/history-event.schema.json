@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.local/schemas/history-event.schema.json",
+  "title": "SAFI Registry History Event",
+  "type": "object",
+  "required": [
+    "guid",
+    "target_guid",
+    "target_type",
+    "event_type",
+    "actor_guid",
+    "request_key",
+    "content_hash",
+    "status",
+    "created_at_utc"
+  ],
+  "properties": {
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "target_guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-8000-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "target_type": { "enum": ["root", "template", "instance"] },
+    "event_type": {
+      "enum": ["BOOTSTRAPPED", "REGISTERED", "ARCHIVED", "PUBLISHED", "RECONCILED", "REBUILT", "FAILED"]
+    },
+    "actor_guid": { "type": "string", "minLength": 1 },
+    "request_key": { "type": "string", "minLength": 1 },
+    "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "s3_key": { "type": "string" },
+    "s3_version_id": { "type": "string" },
+    "status": { "enum": ["pending", "complete", "failed"] },
+    "detail": { "type": "object" },
+    "created_at_utc": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
