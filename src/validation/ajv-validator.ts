@@ -4,8 +4,19 @@ import Ajv2020Module from "ajv/dist/2020.js";
 import addFormatsModule from "ajv-formats";
 import type { ValidateFunction } from "ajv";
 
-const Ajv2020 = (Ajv2020Module as unknown as { default?: typeof Ajv2020Module }).default ?? Ajv2020Module;
-const addFormats = (addFormatsModule as unknown as { default?: typeof addFormatsModule }).default ?? addFormatsModule;
+type AjvInstance = {
+  addSchema(schema: Record<string, unknown>): void;
+  compile(schema: Record<string, unknown>): ValidateFunction;
+};
+type AjvConstructor = new (opts?: Record<string, unknown>) => AjvInstance;
+type AddFormatsFn = (ajv: AjvInstance) => void;
+
+const Ajv2020 =
+  (Ajv2020Module as unknown as { default?: AjvConstructor }).default ??
+  (Ajv2020Module as unknown as AjvConstructor);
+const addFormats =
+  (addFormatsModule as unknown as { default?: AddFormatsFn }).default ??
+  (addFormatsModule as unknown as AddFormatsFn);
 
 function loadSchemaJson(relPath: string): Record<string, unknown> {
   const fullPath = resolve(process.cwd(), relPath);
@@ -13,7 +24,7 @@ function loadSchemaJson(relPath: string): Record<string, unknown> {
 }
 
 export class RegistryValidator {
-  private readonly ajv: InstanceType<typeof Ajv2020>;
+  private readonly ajv: AjvInstance;
   private readonly validateRootMetaFn: ValidateFunction;
   private readonly validateTemplateEnvelopeFn: ValidateFunction;
   private readonly validateInstanceEnvelopeFn: ValidateFunction;
